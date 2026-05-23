@@ -1,0 +1,89 @@
+#projeto semestral - gerar um orçamento de aluguel mensal
+#orçamento de aluguel 
+import csv
+
+def calcular_aluguel():
+
+    print("Tipos de imóvel:")
+    print("1 - Apartamento")
+    print("2 - Casa")
+    print("3 - Estúdio")
+
+    tipo = int(input("Escolha o tipo: "))
+
+    aluguel = 0
+
+    # APARTAMENTO
+    if tipo == 1:
+
+        aluguel = 700
+
+        quartos = int(input("Quantos quartos (1 ou 2)? "))
+
+        if quartos == 2:
+            aluguel += 200
+
+        criancas = input("Possui crianças? (s/n): ")
+
+        if criancas == "n":
+            desconto = aluguel * 0.05
+            aluguel -= desconto
+
+        garagem = input("Deseja garagem? (s/n): ")
+
+        if garagem == "s":
+            aluguel += 300
+
+    # CASA
+    elif tipo == 2:
+
+        aluguel = 900
+
+        quartos = int(input("Quantos quartos (1 ou 2)? "))
+
+        if quartos == 2:
+            aluguel += 250
+
+        garagem = input("Deseja garagem? (s/n): ")
+
+        if garagem == "s":
+            aluguel += 300
+
+    # ESTÚDIO
+    elif tipo == 3:
+
+        aluguel = 1200
+
+        vagas = int(input("Quantas vagas deseja? "))
+
+        if vagas >= 2:
+            aluguel += 250
+
+            if vagas > 2:
+                aluguel += (vagas - 2) * 60
+
+    # RESULTADO
+    print(f"\nAluguel mensal: R$ {aluguel:.2f}")
+
+    contrato = 2000
+
+    parcelas = int(input("Parcelar contrato em até 5x: "))
+
+    valor_parcela = contrato / parcelas
+
+    print(f"Contrato: {parcelas}x de R$ {valor_parcela:.2f}")
+
+    # GERAR CSV
+    with open("orcamento.csv", "w", newline="") as arquivo:
+
+        writer = csv.writer(arquivo)
+
+        writer.writerow(["Mês", "Valor"])
+
+        for i in range(1, 13):
+            writer.writerow([i, aluguel])
+
+    print("Arquivo orcamento.csv gerado com sucesso!")
+
+# EXECUTAR
+calcular_aluguel()
